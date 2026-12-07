@@ -225,15 +225,12 @@ internal class PlayerTouchController(
         activity.videoAdjustments.playerScreenBrightnessPercent =
             percent.coerceIn(MIN_PLAYER_SCREEN_BRIGHTNESS_PERCENT, MAX_PLAYER_SCREEN_BRIGHTNESS_PERCENT)
         activity.applyPlayerScreenBrightnessPreference()
-        activity.showToast(
-            activity.getString(R.string.pref_player_screen_brightness_title),
-            "${activity.videoAdjustments.playerScreenBrightnessPercent}%",
-        )
+        activity.showToast(activity.getString(R.string.btn_brightness), "${activity.videoAdjustments.playerScreenBrightnessPercent}%")
     }
 
     private fun showVolumeToast(value: Int, max: Int) {
         val pct = ((value.toFloat() / max.toFloat()) * 100f).roundToInt().coerceIn(0, 100)
-        activity.showToast(activity.getString(R.string.pref_audio_channels), "$pct%")
+        activity.showToast("Volume", "$pct%")
     }
 
     private fun resetGestureState() {
